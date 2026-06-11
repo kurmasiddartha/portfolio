@@ -60,3 +60,26 @@ Uncomment the `emailjs.send(...)` line inside `handleSubmit`.
 ## Deploy
 
 Deployable on **Vercel** or **Netlify** out of the box.
+
+### Vercel
+
+1. Push the repo to GitHub.
+2. Import into Vercel — it auto-detects `vercel.json` (sets
+   `NITRO_PRESET=vercel`, build command `npm run build`).
+3. Click **Deploy**. No env vars required.
+
+### Netlify
+
+1. Push to GitHub and import into Netlify.
+2. `netlify.toml` configures `NITRO_PRESET=netlify` and the build command.
+
+## Contact form
+
+The contact form posts to [FormSubmit](https://formsubmit.co) and delivers
+messages straight to `kurmasiddartha0401@gmail.com` — no signup, no API keys.
+
+**One-time activation (required after first deploy):**
+
+1. Open the deployed site and submit the contact form once with any test data.
+2. FormSubmit will email you a confirmation link — click it.
+3. All future submissions will land in your Gmail inbox.

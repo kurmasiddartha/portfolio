@@ -32,9 +32,10 @@ export default function Hero() {
             <a className="btn btn-ghost" href="#contact">Contact Me</a>
           </div>
           <div className="socials">
-            <a href="#" aria-label="GitHub" title="GitHub">GH</a>
-            <a href="#" aria-label="LinkedIn" title="LinkedIn">in</a>
-            <a href="#" aria-label="LeetCode" title="LeetCode">LC</a>
+            <a href="https://github.com/kurmasiddartha0401" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">GH</a>
+            <a href="https://www.linkedin.com/in/kurma-siddartha-4a8932313/" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">in</a>
+            <a href="https://leetcode.com/u/kurmasiddartha0401/" target="_blank" rel="noreferrer" aria-label="LeetCode" title="LeetCode">LC</a>
+            <a href="mailto:kurmasiddartha0401@gmail.com" aria-label="Email" title="Email">@</a>
           </div>
         </div>
 
