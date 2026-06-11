@@ -91,7 +91,7 @@ export default function Contact() {
               </li>
               <li>
                 <span className="ic">GH</span>
-                <a href="https://github.com/kurmasiddartha0401" target="_blank" rel="noreferrer">github.com/kurmasiddartha0401</a>
+                <a href="https://github.com/kurmasiddartha" target="_blank" rel="noreferrer">github.com/kurmasiddartha</a>
               </li>
               <li>
                 <span className="ic">in</span>
@@ -99,7 +99,7 @@ export default function Contact() {
               </li>
               <li>
                 <span className="ic">LC</span>
-                <a href="https://leetcode.com/u/kurmasiddartha0401/" target="_blank" rel="noreferrer">leetcode.com/u/kurmasiddartha0401</a>
+                <a href="https://leetcode.com/u/kurmasiddartha416/" target="_blank" rel="noreferrer">leetcode.com/u/kurmasiddartha416</a>
               </li>
             </ul>
           </div>

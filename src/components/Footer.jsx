@@ -7,9 +7,9 @@ export default function Footer() {
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#contact">Contact</a></li>
-          <li><a href="https://github.com/kurmasiddartha0401" target="_blank" rel="noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/kurmasiddartha" target="_blank" rel="noreferrer">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/kurma-siddartha-4a8932313/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-          <li><a href="https://leetcode.com/u/kurmasiddartha0401/" target="_blank" rel="noreferrer">LeetCode</a></li>
+          <li><a href="https://leetcode.com/u/kurmasiddartha416/" target="_blank" rel="noreferrer">LeetCode</a></li>
         </ul>
       </div>
     </footer>
