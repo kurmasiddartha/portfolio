@@ -55,7 +55,10 @@ export default function Contact() {
       if (!res.ok || data.success === "false") {
         throw new Error(data.message || "Send failed");
       }
-      setStatus({ type: "success", msg: "Message sent! I'll get back to you soon." });
+      setStatus({
+        type: "success",
+        msg: "Delivered — FormSubmit accepted your message and queued it for delivery. Check your Gmail inbox (and spam folder) for the confirmation/receipt within the next few minutes.",
+      });
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (err) {
       setStatus({ type: "error", msg: "Something went wrong. Please try again." });
