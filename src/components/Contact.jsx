@@ -1,15 +1,18 @@
 import { useState } from "react";
 
 // ============================================================
-// EmailJS Integration
-// Replace the placeholders below with your own EmailJS credentials.
-// 1. npm install @emailjs/browser
-// 2. import emailjs from "@emailjs/browser"
-// 3. Uncomment the emailjs.send() block in handleSubmit.
+// Contact form is wired to FormSubmit (https://formsubmit.co)
+//
+// IMPORTANT — one-time activation:
+// 1. After deploying, submit the form once with any test message.
+// 2. FormSubmit will email kurmasiddartha0401@gmail.com asking you
+//    to confirm the endpoint. Click the confirmation link.
+// 3. From then on, every submission lands in your inbox.
+//
+// No API keys, no backend, no signup required.
 // ============================================================
-const SERVICE_ID  = "YOUR_SERVICE_ID";
-const TEMPLATE_ID = "YOUR_TEMPLATE_ID";
-const PUBLIC_KEY  = "YOUR_PUBLIC_KEY";
+const CONTACT_EMAIL = "kurmasiddartha0401@gmail.com";
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
@@ -35,9 +38,23 @@ export default function Contact() {
 
     setSending(true);
     try {
-      // ====== EmailJS send (uncomment after installing @emailjs/browser) ======
-      // await emailjs.send(SERVICE_ID, TEMPLATE_ID, form, PUBLIC_KEY);
-      await new Promise((r) => setTimeout(r, 700)); // simulated send
+      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          subject: form.subject || `New portfolio message from ${form.name}`,
+          message: form.message,
+          _subject: form.subject || `Portfolio contact — ${form.name}`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === "false") {
+        throw new Error(data.message || "Send failed");
+      }
       setStatus({ type: "success", msg: "Message sent! I'll get back to you soon." });
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (err) {
@@ -71,15 +88,15 @@ export default function Contact() {
               </li>
               <li>
                 <span className="ic">GH</span>
-                <a href="#" target="_blank" rel="noreferrer">github.com/your-username</a>
+                <a href="https://github.com/kurmasiddartha0401" target="_blank" rel="noreferrer">github.com/kurmasiddartha0401</a>
               </li>
               <li>
                 <span className="ic">in</span>
-                <a href="#" target="_blank" rel="noreferrer">linkedin.com/in/your-username</a>
+                <a href="https://www.linkedin.com/in/kurma-siddartha-4a8932313/" target="_blank" rel="noreferrer">linkedin.com/in/kurma-siddartha</a>
               </li>
               <li>
                 <span className="ic">LC</span>
-                <a href="#" target="_blank" rel="noreferrer">leetcode.com/your-username</a>
+                <a href="https://leetcode.com/u/kurmasiddartha0401/" target="_blank" rel="noreferrer">leetcode.com/u/kurmasiddartha0401</a>
               </li>
             </ul>
           </div>
