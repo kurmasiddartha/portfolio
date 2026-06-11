@@ -121,7 +121,23 @@ export default function Contact() {
               <label htmlFor="message">Message</label>
               <textarea id="message" name="message" value={form.message} onChange={onChange} placeholder="Tell me a bit more..." />
             </div>
-            {status.msg && <div className={`form-status ${status.type}`}>{status.msg}</div>}
+            {status.type === "success" && (
+              <div className="form-status success delivery-status">
+                <div className="delivery-title">Message delivered successfully</div>
+                <div className="delivery-body">
+                  FormSubmit accepted your message and queued it for delivery.
+                </div>
+                <div className="delivery-instruction">
+                  <span className="delivery-icon">✉</span>
+                  <span>
+                    Please check your <strong>Gmail inbox</strong> — and the <strong>Spam</strong> folder too — for the delivery confirmation within the next few minutes.
+                  </span>
+                </div>
+              </div>
+            )}
+            {status.type === "error" && (
+              <div className={`form-status ${status.type}`}>{status.msg}</div>
+            )}
             <button type="submit" className="btn btn-primary" disabled={sending}>
               {sending ? "Sending..." : "Send Message"}
             </button>
