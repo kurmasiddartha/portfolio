@@ -87,8 +87,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "Lovable App" },
       { name: "twitter:description", content: "A 3D personal portfolio website showcasing developer skills, projects, and achievements with a modern, recruiter-friendly design." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1bdade09-f4fd-48a0-ad61-0561e337c98e/id-preview-466b2191--59b84e0c-e7ac-4fe1-ac65-2462a43825a9.lovable.app-1781195275959.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/1bdade09-f4fd-48a0-ad61-0561e337c98e/id-preview-466b2191--59b84e0c-e7ac-4fe1-ac65-2462a43825a9.lovable.app-1781195275959.png" },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a5f0aca2-8a95-4329-8e63-75116f1ab698/id-preview-9bc7dada--59b84e0c-e7ac-4fe1-ac65-2462a43825a9.lovable.app-1781195541928.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a5f0aca2-8a95-4329-8e63-75116f1ab698/id-preview-9bc7dada--59b84e0c-e7ac-4fe1-ac65-2462a43825a9.lovable.app-1781195541928.png" },
     ],
     links: [
       {
