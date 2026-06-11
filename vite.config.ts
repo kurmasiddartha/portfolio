@@ -12,4 +12,7 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Build for Vercel via Nitro's `vercel` preset so `vercel deploy` picks up
+  // `.vercel/output` (Build Output API v3) automatically.
+  nitro: { preset: "vercel" },
 });
