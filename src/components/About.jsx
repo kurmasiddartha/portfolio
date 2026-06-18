@@ -1,10 +1,10 @@
 const stats = [
-  { v: "400+", l: "Coding Problems Solved" },
+  { v: "560+", l: "Coding Problems Solved" },
   { v: "8.50", l: "Current CGPA" },
-  { v: "2★",   l: "CodeChef Rating" },
+  { v: "1729", l: "LeetCode Contest Rating" },
   { v: "15+",  l: "Rated Contests" },
   { v: "2",    l: "Major Full-Stack Projects" },
-  { v: "4+",   l: "Certifications" },
+  { v: "3",    l: "Certifications" },
 ];
 
 export default function About() {
