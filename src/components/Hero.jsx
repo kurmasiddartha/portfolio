@@ -7,9 +7,6 @@ export default function Hero() {
     <section id="home" className="hero">
       <div className="container hero-grid">
         <div className="reveal visible">
-          <span className="hero-eyebrow">
-            <span className="dot"></span> Available for SDE roles · 2027
-          </span>
           <h1 className="hero-name">
             Hi, I'm <span className="grad">Kurma Siddartha</span>
           </h1>
