@@ -2,25 +2,19 @@ export const certifications = [
   {
     title: "Smart Coder Certification",
     issuer: "Smart Interviews",
-    year: "2025 – 2026",
+    year: "Feb 2026",
     icon: "🏅",
   },
   {
-    title: "Advanced Data Structures using Java",
+    title: "Advanced Data Structures Using Java",
     issuer: "E-Box",
-    year: "Jan – Mar 2025",
+    year: "Mar 2025",
     icon: "📘",
   },
   {
     title: "Networking Virtual Internship",
     issuer: "Zscaler",
-    year: "Apr – Jun 2025",
+    year: "Jun 2025",
     icon: "🌐",
-  },
-  {
-    title: "Networking Virtual Internship",
-    issuer: "Juniper Networks",
-    year: "Oct – Dec 2025",
-    icon: "🔗",
   },
 ];
