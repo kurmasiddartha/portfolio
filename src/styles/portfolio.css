@@ -679,12 +679,42 @@ section {
   align-items: flex-start;
   gap: 16px;
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }
+.cert-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    rgba(77, 139, 255, 0.15) 20%,
+    rgba(122, 92, 255, 0.25) 40%,
+    rgba(34, 211, 238, 0.15) 60%,
+    transparent 80%,
+    transparent 100%
+  );
+  animation: certGlowRotate 6s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.cert-card:hover::before { opacity: 1; }
 .cert-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-4px) scale(1.02);
   border-color: var(--accent-2);
   box-shadow: 0 18px 50px -18px rgba(122,92,255,0.4);
 }
+@keyframes certGlowRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.cert-card > * { position: relative; z-index: 1; }
 .cert-icon {
   font-size: 2rem;
   width: 56px; height: 56px;
@@ -693,6 +723,11 @@ section {
   background: var(--surface-strong);
   border-radius: 14px;
   border: 1px solid var(--border);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cert-card:hover .cert-icon {
+  transform: scale(1.15) rotate(-5deg);
+  box-shadow: 0 0 20px rgba(77, 139, 255, 0.3);
 }
 .cert-card h3 { font-size: 1rem; margin-bottom: 4px; }
 .cert-card .issuer { color: var(--text-dim); font-size: 0.88rem; margin-bottom: 8px; }
@@ -704,6 +739,8 @@ section {
   color: white;
   border-radius: 999px;
 }
+/* staggered reveal for certifications */
+.cert-card.reveal { transition-delay: calc(var(--stagger, 0) * 0.12s); }
 
 /* ========== Achievements ========== */
 .ach-grid {

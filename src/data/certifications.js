@@ -17,4 +17,10 @@ export const certifications = [
     year: "Jun 2025",
     icon: "🌐",
   },
+  {
+    title: "Oracle Data Platform 2025 Certified Foundations Associate",
+    issuer: "Oracle",
+    year: "Jun 2026",
+    icon: "🗄️",
+  },
 ];

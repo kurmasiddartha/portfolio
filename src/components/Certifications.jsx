@@ -8,7 +8,7 @@ export default function Certifications() {
         <p className="section-sub">Verified learning milestones</p>
         <div className="certs-grid">
           {certifications.map((c, i) => (
-            <div key={i} className="cert-card reveal">
+            <div key={i} className="cert-card reveal" style={{ "--stagger": i }}>
               <span className="cert-icon">{c.icon}</span>
               <div>
                 <h3>{c.title}</h3>
