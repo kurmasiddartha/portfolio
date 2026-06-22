@@ -2,7 +2,7 @@ export const certifications = [
   {
     title: "Smart Coder Certification",
     issuer: "Smart Interviews",
-    year: "Feb 2026c",
+    year: "Feb 2026",
     icon: "🏅",
   },
   {
