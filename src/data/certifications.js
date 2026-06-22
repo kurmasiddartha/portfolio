@@ -2,7 +2,7 @@ export const certifications = [
   {
     title: "Smart Coder Certification",
     issuer: "Smart Interviews",
-    year: "Feb 2026",
+    year: "Feb 2026c",
     icon: "🏅",
   },
   {
@@ -16,5 +16,11 @@ export const certifications = [
     issuer: "Zscaler",
     year: "Jun 2025",
     icon: "🌐",
+  },
+  {
+    title: "Oracle Data Platform 2025 Certified Foundations Associate",
+    issuer: "Oracle",
+    year: "Jun 2026",
+    icon: "🗄️",
   },
 ];
