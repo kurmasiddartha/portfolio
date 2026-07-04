@@ -1,6 +1,4 @@
 const badges = ["Full Stack Developer", "Java Developer", "DSA Enthusiast", "MERN Stack Developer"];
-const cubeFaces = ["JAVA", "REACT", "NODE", "MONGO", "DSA", "API"];
-const orbitLabels = ["Java", "React", "Node.js", "MongoDB", "DSA", "REST API"];
 
 export default function Hero() {
   return (
@@ -37,14 +35,26 @@ export default function Hero() {
         </div>
 
         <div className="hero-visual">
-          <div className="cube-scene">
-            {cubeFaces.map((f, i) => (
-              <div key={f} className={`cube-face f${i + 1}`}>{f}</div>
-            ))}
+          <div className="terminal-card" role="img" aria-label="Developer terminal">
+            <div className="terminal-head">
+              <span className="tdot tdot-red" />
+              <span className="tdot tdot-yellow" />
+              <span className="tdot tdot-green" />
+              <span className="terminal-title">developer@portfolio:~</span>
+            </div>
+            <div className="terminal-body">
+              <div className="tline"><span className="tprompt">$</span> <span className="tcmd">whoami</span></div>
+              <div className="tout">Kurma Siddartha</div>
+              <div className="tline"><span className="tprompt">$</span> <span className="tcmd">echo "Full Stack Developer 🚀"</span></div>
+              <div className="tout">Full Stack Developer 🚀</div>
+              <div className="tline"><span className="tprompt">$</span> <span className="tcmd">tech stack --list</span></div>
+              <div className="tout">Java, Python, JavaScript</div>
+              <div className="tout">React.js, Node.js, Express.js</div>
+              <div className="tout">MongoDB, SQL, REST APIs</div>
+              <div className="tout">Git, GitHub, Postman, VS Code</div>
+              <div className="tline"><span className="tprompt">$</span> <span className="tcursor" /></div>
+            </div>
           </div>
-          {orbitLabels.map((l) => (
-            <span key={l} className="orbit-label">{l}</span>
-          ))}
         </div>
       </div>
     </section>
