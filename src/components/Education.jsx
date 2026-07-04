@@ -3,7 +3,7 @@ const education = [
     school: "CVR College of Engineering, Hyderabad",
     degree: "B.Tech in Computer Science and Engineering",
     duration: "2023 - 2027",
-    grade: "CGPA: 8.50",
+    grade: "CGPA: 8.44",
   },
   {
     school: "Sr Junior College, Nizamabad",
