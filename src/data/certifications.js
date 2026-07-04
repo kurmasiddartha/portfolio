@@ -23,4 +23,10 @@ export const certifications = [
     year: "Jun 2026",
     icon: "🗄️",
   },
+  {
+    title: "Networking Basics",
+    issuer: "Cisco Networking Academy",
+    year: "2025",
+    icon: "📡",
+  },
 ];
