@@ -61,7 +61,11 @@ export default function Contact() {
       });
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (err) {
-      setStatus({ type: "error", msg: "Something went wrong. Please try again." });
+      const real =
+        err instanceof Error && err.message && err.message !== "Send failed"
+          ? err.message
+          : "Something went wrong. Please try again.";
+      setStatus({ type: "error", msg: real });
     } finally {
       setSending(false);
     }
