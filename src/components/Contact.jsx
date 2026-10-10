@@ -1,23 +1,12 @@
 import { useState } from "react";
-
-// ============================================================
-// Contact form is wired to FormSubmit (https://formsubmit.co)
-//
-// IMPORTANT — one-time activation:
-// 1. After deploying, submit the form once with any test message.
-// 2. FormSubmit will email kurmasiddartha0401@gmail.com asking you
-//    to confirm the endpoint. Click the confirmation link.
-// 3. From then on, every submission lands in your inbox.
-//
-// No API keys, no backend, no signup required.
-// ============================================================
-const CONTACT_EMAIL = "kurmasiddartha0401@gmail.com";
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+import { useServerFn } from "@tanstack/react-start";
+import { sendContactMessage } from "../lib/contact.functions";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [status, setStatus] = useState({ type: "", msg: "" });
   const [sending, setSending] = useState(false);
+  const sendMessage = useServerFn(sendContactMessage);
 
   const onChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -25,7 +14,6 @@ export default function Contact() {
     e.preventDefault();
     setStatus({ type: "", msg: "" });
 
-    // Validation
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       setStatus({ type: "error", msg: "Please fill in name, email, and message." });
       return;
@@ -38,33 +26,21 @@ export default function Contact() {
 
     setSending(true);
     try {
-      const res = await fetch(FORMSUBMIT_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
+      await sendMessage({
+        data: {
           name: form.name,
           email: form.email,
-          subject: form.subject || `New portfolio message from ${form.name}`,
+          subject: form.subject,
           message: form.message,
-          _subject: form.subject || `Portfolio contact — ${form.name}`,
-          _template: "table",
-          _captcha: "false",
-        }),
+        },
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success === "false") {
-        throw new Error(data.message || "Send failed");
-      }
       setStatus({
         type: "success",
-        msg: "Delivered — FormSubmit accepted your message and queued it for delivery. Check your Gmail inbox (and spam folder) for the confirmation/receipt within the next few minutes.",
+        msg: "Resend accepted your message for delivery. Check your Gmail inbox and spam folder. You can reply directly to the email to contact the sender.",
       });
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (err) {
-      const real =
-        err instanceof Error && err.message && err.message !== "Send failed"
-          ? err.message
-          : "Something went wrong. Please try again.";
+      const real = err instanceof Error ? err.message : "Something went wrong. Please try again.";
       setStatus({ type: "error", msg: real });
     } finally {
       setSending(false);
@@ -127,14 +103,14 @@ export default function Contact() {
             </div>
             {status.type === "success" && (
               <div className="form-status success delivery-status">
-                <div className="delivery-title">Message delivered successfully</div>
+                <div className="delivery-title">Message accepted for delivery</div>
                 <div className="delivery-body">
-                  FormSubmit accepted your message and queued it for delivery.
+                  Resend accepted your message for delivery.
                 </div>
                 <div className="delivery-instruction">
                   <span className="delivery-icon">✉</span>
                   <span>
-                    Please check your <strong>Gmail inbox</strong> — and the <strong>Spam</strong> folder too — for the delivery confirmation within the next few minutes.
+                    Please check your <strong>Gmail inbox</strong> and <strong>Spam</strong> folder. Reply to the message to contact the sender.
                   </span>
                 </div>
               </div>
