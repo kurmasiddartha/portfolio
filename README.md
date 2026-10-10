@@ -39,24 +39,6 @@ public/MyResume.pdf  # served at /MyResume.pdf (Download Resume button)
 - Hero text / socials → `src/components/Hero.jsx`
 - Contact details → `src/components/Contact.jsx`
 
-## EmailJS (Contact form)
-
-Open `src/components/Contact.jsx` and replace:
-
-```
-const SERVICE_ID  = "YOUR_SERVICE_ID";
-const TEMPLATE_ID = "YOUR_TEMPLATE_ID";
-const PUBLIC_KEY  = "YOUR_PUBLIC_KEY";
-```
-
-Then:
-
-```bash
-npm install @emailjs/browser
-```
-
-Uncomment the `emailjs.send(...)` line inside `handleSubmit`.
-
 ## Deploy
 
 Deployable on **Vercel** or **Netlify** out of the box.
@@ -64,9 +46,10 @@ Deployable on **Vercel** or **Netlify** out of the box.
 ### Vercel
 
 1. Push the repo to GitHub.
-2. Import into Vercel — it auto-detects `vercel.json` (sets
-   `NITRO_PRESET=vercel`, build command `npm run build`).
-3. Click **Deploy**. No env vars required.
+2. Import into Vercel — it auto-detects `vercel.json` (build command `npm run build`).
+3. Add the `RESEND_API_KEY` environment variable in Vercel before deploying.
+   For the Lovable preview, keep the key in the project's secure Secrets settings.
+4. Click **Deploy**.
 
 ### Netlify
 
@@ -75,11 +58,14 @@ Deployable on **Vercel** or **Netlify** out of the box.
 
 ## Contact form
 
-The contact form posts to [FormSubmit](https://formsubmit.co) and delivers
-messages straight to `kurmasiddartha0401@gmail.com` — no signup, no API keys.
+The contact form sends messages through [Resend](https://resend.com) to
+`kurmasiddartha0401@gmail.com`. The Resend API key is used only on the server;
+do not put it in browser code or commit it to the repository. Messages include
+the visitor's address as Reply-To so you can respond directly.
 
-**One-time activation (required after first deploy):**
-
-1. Open the deployed site and submit the contact form once with any test data.
-2. FormSubmit will email you a confirmation link — click it.
-3. All future submissions will land in your Gmail inbox.
+The current sender is Resend's `onboarding@resend.dev` test sender. Resend only
+allows this sender to deliver to the email address that owns the Resend account.
+To send messages to other inboxes reliably, verify a domain you own in Resend
+and change the server-side sender to an address on that domain. A successful
+form response means Resend accepted the request; it does not guarantee final
+inbox delivery.
