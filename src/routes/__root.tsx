@@ -127,7 +127,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       {/* Shows short pop-up notifications, e.g. "Message sent!" from the contact form. */}
-      <Toaster theme="dark" position="top-center" />
+      <Toaster theme="dark" position="bottom-right" />
     </QueryClientProvider>
   );
 }
