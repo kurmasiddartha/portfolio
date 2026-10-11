@@ -17,31 +17,28 @@ export const sendContactMessage = createServerFn({ method: "POST" })
       throw new Error("Email sending is not configured yet. Please try again later.");
     }
 
+    // Loaded inside the handler so the SDK and the API key stay server-only.
+    const { Resend } = await import("resend");
+    const resend = new Resend(apiKey);
+
     const subject = data.subject || `Portfolio contact from ${data.name}`;
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: "Kurma Siddartha <onboarding@resend.dev>",
-        to: ["kurmasiddartha0401@gmail.com"],
-        reply_to: data.email,
-        subject,
-        text: [
-          `Name: ${data.name}`,
-          `Email: ${data.email}`,
-          `Subject: ${subject}`,
-          "",
-          data.message,
-        ].join("\n"),
-      }),
+
+    const { error } = await resend.emails.send({
+      from: "Kurma Siddartha <onboarding@resend.dev>",
+      to: ["kurmasiddartha0401@gmail.com"],
+      replyTo: data.email,
+      subject,
+      text: [
+        `Name: ${data.name}`,
+        `Email: ${data.email}`,
+        `Subject: ${subject}`,
+        "",
+        data.message,
+      ].join("\n"),
     });
 
-    if (!response.ok) {
-      const errorBody = await response.text();
-      console.error(`Resend request failed [${response.status}]: ${errorBody}`);
+    if (error) {
+      console.error(`Resend request failed: ${error.message}`);
       throw new Error("Resend could not accept your message. Please try again later.");
     }
 
