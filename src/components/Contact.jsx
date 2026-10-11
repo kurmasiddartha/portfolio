@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
 import { sendContactMessage } from "../lib/contact.functions";
 
 export default function Contact() {
@@ -34,9 +35,8 @@ export default function Contact() {
           message: form.message,
         },
       });
-      setStatus({
-        type: "success",
-        msg: "Resend accepted your message for delivery. Check your Gmail inbox and spam folder. You can reply directly to the email to contact the sender.",
+      toast.success("Message sent!", {
+        description: "Thanks for reaching out — I'll get back to you soon.",
       });
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (err) {
@@ -101,20 +101,6 @@ export default function Contact() {
               <label htmlFor="message">Message</label>
               <textarea id="message" name="message" value={form.message} onChange={onChange} placeholder="Tell me a bit more..." />
             </div>
-            {status.type === "success" && (
-              <div className="form-status success delivery-status">
-                <div className="delivery-title">Message accepted for delivery</div>
-                <div className="delivery-body">
-                  Resend accepted your message for delivery.
-                </div>
-                <div className="delivery-instruction">
-                  <span className="delivery-icon">✉</span>
-                  <span>
-                    Please check your <strong>Gmail inbox</strong> and <strong>Spam</strong> folder. Reply to the message to contact the sender.
-                  </span>
-                </div>
-              </div>
-            )}
             {status.type === "error" && (
               <div className={`form-status ${status.type}`}>{status.msg}</div>
             )}
