@@ -63,9 +63,8 @@ The contact form sends messages through [Resend](https://resend.com) to
 do not put it in browser code or commit it to the repository. Messages include
 the visitor's address as Reply-To so you can respond directly.
 
-The current sender is Resend's `onboarding@resend.dev` test sender. Resend only
-allows this sender to deliver to the email address that owns the Resend account.
-To send messages to other inboxes reliably, verify a domain you own in Resend
-and change the server-side sender to an address on that domain. A successful
-form response means Resend accepted the request; it does not guarantee final
-inbox delivery.
+The sender is Resend's default test sender `onboarding@resend.dev` (no custom
+domain required). Note: Resend only allows this test sender to deliver to the
+email address that owns the Resend account, so make sure the Resend account is
+registered with `kurmasiddartha0401@gmail.com`. A successful form response
+means Resend accepted the request; it does not guarantee final inbox delivery.
