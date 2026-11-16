@@ -12,12 +12,6 @@ export const certifications = [
     icon: "📘",
   },
   {
-    title: "Networking Virtual Internship",
-    issuer: "Zscaler",
-    year: "Jun 2025",
-    icon: "🌐",
-  },
-  {
     title: "Oracle Data Platform 2025 Certified Foundations Associate",
     issuer: "Oracle",
     year: "Jun 2026",

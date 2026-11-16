@@ -1,10 +1,9 @@
 const stats = [
-  { v: "560+", l: "Coding Problems Solved" },
+  { v: "500+", l: "Coding Problems Solved" },
   { v: "8.44", l: "Current CGPA" },
   { v: "1729", l: "LeetCode Contest Rating" },
-  { v: "15+",  l: "Rated Contests" },
-  { v: "2",    l: "Major Full-Stack Projects" },
-  { v: "3",    l: "Certifications" },
+  { v: "2",    l: "Full-Stack Projects" },
+  { v: "4",    l: "Certifications" },
 ];
 
 export default function About() {
@@ -23,8 +22,8 @@ export default function About() {
               Node.js, Express.js, and MongoDB.
             </p>
             <p>
-              I am actively preparing for software development roles by improving my DSA,
-              CS fundamentals, aptitude, and project implementation skills.
+              I have built a recruitment platform and a real-time chat application, working with
+              JWT authentication, role-based access, cloud resume uploads, and Socket.IO messaging.
             </p>
             <div className="about-meta">
               <div><strong>College</strong>CVR College of Engineering</div>
