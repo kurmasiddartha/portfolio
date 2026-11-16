@@ -1,0 +1,2 @@
+- [ ] Remove “Built with React and CSS.” from the footer and correct the footer’s bottom spacing/position.
+- [ ] Update the portfolio’s problem count from 560 to 500 and add relevant resume details not already shown.

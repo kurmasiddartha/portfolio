@@ -2,7 +2,7 @@ export default function Footer() {
   return (
     <footer>
       <div className="container footer-grid">
-        <p>© 2026 Kurma Siddartha. Built with React and CSS.</p>
+        <p>© 2026 Kurma Siddartha.</p>
         <ul className="footer-links">
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>

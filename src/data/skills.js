@@ -7,17 +7,17 @@ export const skillCategories = [
   {
     title: "Frontend",
     icon: "◐",
-    skills: ["HTML", "CSS", "React.js", "Vite"],
+    skills: ["HTML", "CSS", "React.js", "Redux Toolkit"],
   },
   {
     title: "Backend",
     icon: "⚙",
-    skills: ["Node.js", "Express.js", "REST APIs"],
+    skills: ["Node.js", "Express.js", "REST APIs", "JWT Authentication", "Socket.IO"],
   },
   {
     title: "Databases",
     icon: "▤",
-    skills: ["MongoDB", "SQL"],
+    skills: ["MongoDB", "MySQL"],
   },
   {
     title: "Core CS",
@@ -27,6 +27,6 @@ export const skillCategories = [
   {
     title: "Tools",
     icon: "⚒",
-    skills: ["Git", "GitHub", "Postman", "VS Code"],
+    skills: ["Git", "GitHub", "Postman", "VS Code", "Multer", "Cloudinary", "bcrypt"],
   },
 ];

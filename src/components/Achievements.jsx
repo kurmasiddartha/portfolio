@@ -36,7 +36,7 @@ export default function Achievements() {
     <section id="achievements">
       <div className="container">
         <h2 className="section-title"><span className="grad">Achievements</span></h2>
-        <p className="section-sub">Milestones from contests, hackathons, and projects</p>
+        <p className="section-sub">Highlights in problem solving, competitive programming, and application development</p>
         <div className="ach-grid">
           {achievements.map((a, i) => (
             <div key={i} className="ach-card reveal">
