@@ -2,7 +2,7 @@ const stats = [
   { v: "500+", l: "Coding Problems Solved" },
   { v: "8.44", l: "Current CGPA" },
   { v: "1729", l: "LeetCode Contest Rating" },
-  { v: "2",    l: "Full-Stack Projects" },
+  { v: "4",    l: "Full-Stack Projects" },
   { v: "4",    l: "Certifications" },
 ];
 
