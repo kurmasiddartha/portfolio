@@ -23,4 +23,28 @@ export const certifications = [
     year: "Sep 2025",
     icon: "📡",
   },
+  {
+    title: "Networking Virtual Internship",
+    issuer: "Juniper Networks Cloud & Automation Academy",
+    year: "Oct–Dec 2025",
+    icon: "🌐",
+  },
+  {
+    title: "Applied Database Systems using Oracle AI Database",
+    issuer: "Oracle Academy",
+    year: "Apr 2026",
+    icon: "🗄️",
+  },
+  {
+    title: "Cognizant Technoverse Hackathon 2026",
+    issuer: "Cognizant",
+    year: "2026",
+    icon: "🏆",
+  },
+  {
+    title: "Networking Virtual Internship",
+    issuer: "Zscaler · EduSkills",
+    year: "Apr–Jun 2025",
+    icon: "🔐",
+  },
 ];

@@ -3,7 +3,7 @@ const stats = [
   { v: "8.44", l: "Current CGPA" },
   { v: "1729", l: "LeetCode Contest Rating" },
   { v: "4",    l: "Full-Stack Projects" },
-  { v: "4",    l: "Certifications" },
+  { v: "8",    l: "Certifications" },
 ];
 
 export default function About() {
