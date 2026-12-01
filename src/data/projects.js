@@ -13,8 +13,8 @@ export const projects = [
       "Resume uploads using Multer and Cloudinary",
       "REST APIs backed by MongoDB for users, companies, jobs, and applications",
     ],
-    github: "#",
-    demo: "#",
+    github: "https://github.com/kurmasiddartha/HireSphere",
+    demo: "https://github.com/kurmasiddartha/HireSphere",
   },
   {
     title: "QuickChat – Real-Time Chat Application",
@@ -30,8 +30,8 @@ export const projects = [
       "Persistent chat history and conversations",
       "REST APIs with Express.js and MongoDB",
     ],
-    github: "#",
-    demo: "#",
+    github: "https://github.com/kurmasiddartha/QuickChat",
+    demo: "https://github.com/kurmasiddartha/QuickChat",
   },
   {
     title: "SkillBridge – AI-Powered Student Skill Exchange Platform",
@@ -49,8 +49,8 @@ export const projects = [
       "AI-based learning path recommendations",
       "Mentor recommendations based on learner goals, skills, and availability",
     ],
-    github: "#",
-    demo: "#",
+    github: "https://github.com/kurmasiddartha/SkillBridge",
+    demo: "https://github.com/kurmasiddartha/SkillBridge",
   },
   {
     title: "TaskMaster – Collaborative Task Management System",
@@ -66,7 +66,7 @@ export const projects = [
       "Real-time updates using Socket.IO",
       "Team collaboration workflows",
     ],
-    github: "#",
-    demo: "#",
+    github: "https://github.com/kurmasiddartha/TaskMaster",
+    demo: "https://github.com/kurmasiddartha/TaskMaster",
   },
 ];
