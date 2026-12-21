@@ -21,7 +21,6 @@ export default function Projects() {
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption>Concept preview · not a live app screenshot</figcaption>
               </figure>
               <div className="project-duration">{p.duration}</div>
               <h3>{p.title}</h3>
