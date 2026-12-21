@@ -12,6 +12,17 @@ export default function Projects() {
         <div className="projects-grid">
           {projects.map((p, i) => (
             <article key={p.title} className="project-card reveal">
+              <figure className="project-preview">
+                <img
+                  src={p.previewImage}
+                  alt={p.previewAlt}
+                  width="1536"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Concept preview · not a live app screenshot</figcaption>
+              </figure>
               <div className="project-duration">{p.duration}</div>
               <h3>{p.title}</h3>
               <p className="project-aim">"{p.aim}"</p>

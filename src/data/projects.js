@@ -1,6 +1,8 @@
 export const projects = [
   {
     title: "HireSphere – Recruitment Platform",
+    previewImage: "/project-previews/hiresphere-homepage.png",
+    previewAlt: "Illustrative HireSphere recruitment platform homepage concept, not a screenshot of the running app.",
     duration: "Apr 2026 – May 2026",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Redux Toolkit", "Multer", "Cloudinary"],
     aim: "A full-stack job portal connecting employers posting roles with job seekers finding and applying for opportunities.",
@@ -18,6 +20,8 @@ export const projects = [
   },
   {
     title: "QuickChat – Real-Time Chat Application",
+    previewImage: "/project-previews/quickchat-homepage.png",
+    previewAlt: "Illustrative QuickChat messaging app homepage concept, not a screenshot of the running app.",
     duration: "Jun 2026 – Jul 2026",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Socket.IO", "JWT", "bcrypt"],
     aim: "A secure, full-stack chat app for instant one-to-one conversations.",
@@ -35,6 +39,8 @@ export const projects = [
   },
   {
     title: "SkillBridge – AI-Powered Student Skill Exchange Platform",
+    previewImage: "/project-previews/skillbridge-homepage.png",
+    previewAlt: "Illustrative SkillBridge student skill exchange homepage concept, not a screenshot of the running app.",
     duration: "Apr 2026 – May 2026",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "Hugging Face API"],
     aim: "To build a peer learning platform where students can find verified mentors and book skill-based sessions.",
@@ -54,6 +60,8 @@ export const projects = [
   },
   {
     title: "TaskMaster – Collaborative Task Management System",
+    previewImage: "/project-previews/taskmaster-homepage.png",
+    previewAlt: "Illustrative TaskMaster collaborative task management homepage concept, not a screenshot of the running app.",
     duration: "Jan 2026 – Mar 2026",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Socket.IO"],
     aim: "To build a collaborative system for tracking team tasks and workflows.",

@@ -1,4 +1,4 @@
 - [x] Remove “Built with React and CSS.” from the footer and correct the footer’s bottom spacing/position.
 - [x] Update the portfolio’s problem count from 560 to 500 and add relevant resume details not already shown.
 - [x] Restore the two earlier projects so all four projects appear in the portfolio.
-- [ ] Add homepage images for the four project cards; confirm whether to use supplied screenshots or illustrative previews.
+- [x] Add clearly labeled illustrative homepage previews to all four project cards.
