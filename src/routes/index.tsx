@@ -4,10 +4,10 @@ import Portfolio from "../components/Portfolio";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Kurma Siddartha — Full Stack Developer & DSA Enthusiast" },
-      { name: "description", content: "Portfolio of Kurma Siddartha — Final year CSE student building scalable full-stack applications with Java, MERN, and strong DSA fundamentals." },
-      { property: "og:title", content: "Kurma Siddartha — Full Stack Developer" },
-      { property: "og:description", content: "Final year CSE student · Java · MERN · DSA. Explore projects, skills, and achievements." },
+      { title: "Kurma Siddartha" },
+      { name: "description", content: "Portfolio of Kurma Siddartha — Full-Stack Developer building scalable Java, Spring Boot, and MERN applications with LLM & AI API integrations." },
+      { property: "og:title", content: "Kurma Siddartha" },
+      { property: "og:description", content: "Full-Stack Developer · Java · Spring Boot · MERN · LLM & AI APIs." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
