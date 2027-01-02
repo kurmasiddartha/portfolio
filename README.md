@@ -36,7 +36,7 @@ npm run lint
 ```text
 public/
   favicon.svg                  # Rounded KS favicon
-  MyResume.pdf                 # Served at /MyResume.pdf
+  resume.pdf                   # Served at /resume.pdf
 src/
   components/
     Portfolio.jsx              # Main responsive Bento layout
@@ -68,7 +68,7 @@ src/
 - Projects and GitHub links → `src/data/projects.js`
 - Tech stack rows → `src/data/skills.js`
 - Certifications → `src/data/certifications.js`
-- Downloadable resume → replace `public/MyResume.pdf`
+- Downloadable resume → replace `public/resume.pdf`
 
 ## Deployment (Vercel)
 

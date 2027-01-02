@@ -2,7 +2,7 @@ export const heroData = {
   availability: "Open to Opportunities",
   name: "Kurma Siddartha",
   bio: "Full-Stack Developer building scalable Java, Spring Boot, and MERN applications with LLM & AI API integrations, backed by strong DSA and Core CS fundamentals.",
-  resumeUrl: "/MyResume.pdf",
+  resumeUrl: "/resume.pdf",
   email: "kurmasiddartha0401@gmail.com",
 };
 
