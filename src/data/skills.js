@@ -1,32 +1,69 @@
-export const skillCategories = [
+export const skillColumns = [
   {
-    title: "Programming Languages",
-    icon: "</>",
-    skills: ["Java", "Python", "JavaScript"],
+    id: "languages-core",
+    rows: [
+      {
+        label: "LANGUAGES",
+        skills: ["Java", "JavaScript", "Python", "C", "SQL"],
+      },
+      {
+        label: "CORE CS",
+        skills: ["OOP", "DBMS", "Operating Systems", "Computer Networks"],
+      },
+    ],
   },
   {
-    title: "Frontend",
-    icon: "◐",
-    skills: ["HTML", "CSS", "React.js", "Redux Toolkit"],
+    id: "frontend-backend",
+    rows: [
+      {
+        label: "FRONTEND",
+        skills: ["React.js", "HTML", "CSS"],
+      },
+      {
+        label: "BACKEND",
+        skills: [
+          "Node.js",
+          "Express.js",
+          "Spring Boot",
+          "Spring MVC",
+          "Spring Data JPA",
+          "Hibernate",
+          "REST APIs",
+          "HTTP",
+          "JSON",
+          "JWT",
+        ],
+      },
+      {
+        label: "DATABASES",
+        skills: ["MongoDB", "MySQL"],
+      },
+    ],
   },
   {
-    title: "Backend",
-    icon: "⚙",
-    skills: ["Node.js", "Express.js", "REST APIs", "JWT Authentication", "Socket.IO"],
-  },
-  {
-    title: "Databases",
-    icon: "▤",
-    skills: ["MongoDB", "MySQL"],
-  },
-  {
-    title: "Core CS",
-    icon: "✦",
-    skills: ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks"],
-  },
-  {
-    title: "Tools",
-    icon: "⚒",
-    skills: ["Git", "GitHub", "Postman", "VS Code", "Multer", "Cloudinary", "bcrypt"],
+    id: "ai-tools",
+    rows: [
+      {
+        label: "AI & ML",
+        skills: [
+          "Generative AI",
+          "LLM API Integration",
+          "Prompt Engineering",
+          "Machine Learning",
+        ],
+      },
+      {
+        label: "TOOLS",
+        skills: [
+          "Git",
+          "GitHub",
+          "Postman",
+          "VS Code",
+          "IntelliJ IDEA",
+          "Multer",
+          "Cloudinary",
+        ],
+      },
+    ],
   },
 ];

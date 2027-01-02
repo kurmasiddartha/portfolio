@@ -8,11 +8,10 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Toaster } from "../components/ui/sonner";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
@@ -39,9 +38,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -81,18 +77,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Kurma Siddartha — Full Stack Developer & DSA Enthusiast" },
       { name: "description", content: "Portfolio of Kurma Siddartha — Final year CSE student building scalable full-stack applications with Java, MERN, and strong DSA fundamentals." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "Kurma Siddartha" },
       { property: "og:title", content: "Kurma Siddartha — Full Stack Developer & DSA Enthusiast" },
       { property: "og:description", content: "Portfolio of Kurma Siddartha — Final year CSE student building scalable full-stack applications with Java, MERN, and strong DSA fundamentals." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Kurma Siddartha — Full Stack Developer & DSA Enthusiast" },
       { name: "twitter:description", content: "Portfolio of Kurma Siddartha — Final year CSE student building scalable full-stack applications with Java, MERN, and strong DSA fundamentals." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a5f0aca2-8a95-4329-8e63-75116f1ab698/id-preview-9bc7dada--59b84e0c-e7ac-4fe1-ac65-2462a43825a9.lovable.app-1781195541928.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/a5f0aca2-8a95-4329-8e63-75116f1ab698/id-preview-9bc7dada--59b84e0c-e7ac-4fe1-ac65-2462a43825a9.lovable.app-1781195541928.png" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
@@ -107,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
         <HeadContent />
       </head>
@@ -127,7 +126,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       {/* Shows short pop-up notifications, e.g. "Message sent!" from the contact form. */}
-      <Toaster theme="dark" position="bottom-right" />
+      <Toaster theme="dark" richColors position="top-center" />
     </QueryClientProvider>
   );
 }

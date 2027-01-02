@@ -16,6 +16,11 @@ dist-ssr
 .nitro
 *.local
 
+# Build & deploy outputs
+.vercel
+.env
+.env.*
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
