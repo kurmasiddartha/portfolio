@@ -1,70 +1,80 @@
-# Kurma Siddartha — Personal Portfolio
+# Kurma Siddartha — Portfolio
 
-A premium, 3D-inspired personal portfolio built with **React + Vite** using
-**vanilla CSS** (no Tailwind / UI frameworks).
+Personal developer portfolio built as a single-page dark Bento grid.
 
-## Run locally
+Live site: [kurmasiddartha.vercel.app](https://kurmasiddartha.vercel.app/)
+
+## Tech Stack
+
+- **Framework:** React 19, TanStack Start, TanStack Router
+- **Styling:** Tailwind CSS v4
+- **Build & Deploy:** Vite 7, Nitro (Vercel preset)
+- **Icons & UI:** Lucide React, Radix Dialog, Sonner
+- **Contact Form:** Resend via a server-only TanStack `createServerFn`
+
+## Run Locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open the URL printed in your terminal.
-
-## Build for production
+To create a production build:
 
 ```bash
 npm run build
 ```
 
-## Project structure
+To lint TypeScript files:
 
+```bash
+npm run lint
 ```
+
+## Project Structure
+
+```text
+public/
+  favicon.svg                  # Rounded KS favicon
+  MyResume.pdf                 # Served at /MyResume.pdf
 src/
-  components/        # Navbar, Hero, About, Education, Skills, Projects,
-                     # Certifications, Achievements, Contact, Footer, Portfolio
-  data/              # skills.js, projects.js, certifications.js, achievements.js
-  styles/portfolio.css
-  routes/index.tsx   # mounts <Portfolio />
-public/MyResume.pdf  # served at /MyResume.pdf (Download Resume button)
+  components/
+    Portfolio.jsx              # Main responsive Bento layout
+    ContactModal.jsx           # Contact dialog backed by server-only Resend call
+    ui/
+      dialog.tsx
+      sonner.tsx
+  data/
+    profile.js                 # Hero bio, availability, links, CP ratings, education
+    projects.js                # HireSphere, QuickChat, SkillBridge, TaskFlow
+    skills.js                  # 3-column inline Tech Stack data
+    certifications.js          # Certifications list (top 2 shown + modal for all 8)
+  lib/
+    contact.functions.ts       # Server-only sendContactMessage handler
+    error-capture.ts
+    error-page.ts
+    utils.ts
+  routes/
+    __root.tsx                 # Document shell, metadata, favicon, Toaster
+    index.tsx                  # Root route
+  styles/
+    portfolio.css              # Backdrop grid, viewport layout rules, dark scrollbar
+  styles.css                   # Tailwind v4 entry and theme tokens
 ```
 
-## Editing content
+## Updating Content
 
-- Skills → `src/data/skills.js`
-- Projects → `src/data/projects.js`
+- Bio, availability, social links, CP ratings, education → `src/data/profile.js`
+- Projects and GitHub links → `src/data/projects.js`
+- Tech stack rows → `src/data/skills.js`
 - Certifications → `src/data/certifications.js`
-- Achievements → `src/data/achievements.js`
-- Hero text / socials → `src/components/Hero.jsx`
-- Contact details → `src/components/Contact.jsx`
+- Downloadable resume → replace `public/MyResume.pdf`
 
-## Deploy
+## Deployment (Vercel)
 
-Deployable on **Vercel** or **Netlify** out of the box.
+1. Push changes to the `main` branch on GitHub — Vercel builds automatically using `vercel.json` (`npm run build`).
+2. Set `RESEND_API_KEY` in **Vercel → Project Settings → Environment Variables** for the contact form. Never put this key in browser code or commit it to git.
 
-### Vercel
+## Contact Form Note
 
-1. Push the repo to GitHub.
-2. Import into Vercel — it auto-detects `vercel.json` (build command `npm run build`).
-3. Add the `RESEND_API_KEY` environment variable in Vercel before deploying.
-   For the Lovable preview, keep the key in the project's secure Secrets settings.
-4. Click **Deploy**.
-
-### Netlify
-
-1. Push to GitHub and import into Netlify.
-2. `netlify.toml` configures `NITRO_PRESET=netlify` and the build command.
-
-## Contact form
-
-The contact form sends messages through [Resend](https://resend.com) to
-`kurmasiddartha0401@gmail.com`. The Resend API key is used only on the server;
-do not put it in browser code or commit it to the repository. Messages include
-the visitor's address as Reply-To so you can respond directly.
-
-The sender is Resend's default test sender `onboarding@resend.dev` (no custom
-domain required). Note: Resend only allows this test sender to deliver to the
-email address that owns the Resend account, so make sure the Resend account is
-registered with `kurmasiddartha0401@gmail.com`. A successful form response
-means Resend accepted the request; it does not guarantee final inbox delivery.
+Messages are sent through [Resend](https://resend.com) from a server-only function (`src/lib/contact.functions.ts`) with the visitor's email set as `Reply-To`. It currently uses Resend's default sender (`onboarding@resend.dev`), which only delivers to the email address that owns the Resend account.
